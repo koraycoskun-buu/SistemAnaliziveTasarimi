@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Bitirme Projesi Yardımcısı | BUÜ Karacabey MYO</title>
+    <meta name="description" content="Sistem Analizi ve Tasarımı dersi proje teslim kuralları, puanlama ve detaylı kılavuz.">
+    <meta property="og:title" content="BUÜ Karacabey MYO - Sistem Analizi Proje Yardımcısı">
+    <meta property="og:description" content="Sistem Analizi ve Tasarımı dersi proje teslim kuralları, puanlama ve detaylı kılavuz.">
+    <meta property="og:type" content="website">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 antialiased transition-colors duration-500">
+
+    <nav class="fixed w-full z-50 glass-header border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-graduation-cap text-brand-700 dark:text-brand-500 text-2xl transition-colors duration-500"></i>
+                    <span class="font-bold text-xl text-brand-900 dark:text-white hidden sm:block transition-colors duration-500">BUÜ Karacabey MYO</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center" id="desktop-menu">
+                    <a href="#genel" class="text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 font-medium transition-colors flex items-center gap-1.5 menu-link">
+                        <i class="fa-solid fa-circle-info"></i> Genel Bilgiler
+                    </a>
+                    <a href="#puanlama" class="text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 font-medium transition-colors flex items-center gap-1.5 menu-link">
+                        <i class="fa-solid fa-star-half-stroke"></i> Puanlama
+                    </a>
+                    <a href="#teslim" class="text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 font-medium transition-colors flex items-center gap-1.5 menu-link">
+                        <i class="fa-solid fa-paper-plane"></i> Teslim Süreci
+                    </a>
+                    
+                    <div class="relative group py-4" id="dropdown-wrapper">
+                        <a href="#kurallar" class="text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 font-medium transition-colors flex items-center gap-1.5 menu-link cursor-pointer" id="dropdown-trigger">
+                            <i class="fa-solid fa-folder-tree"></i> Dosya Kuralları <i class="fa-solid fa-chevron-down text-[10px] mt-0.5 transition-transform group-hover:rotate-180"></i>
+                        </a>
+                        <div id="dropdown-menu" class="absolute left-0 top-14 w-64 opacity-0 invisible translate-y-3 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 ease-out bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg rounded-xl overflow-hidden z-50">
+                            <a href="#rapor" class="block px-4 py-3 text-sm text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-700 dark:hover:text-brand-400 border-b border-slate-100 dark:border-slate-700 transition-colors menu-link">
+                                <i class="fa-solid fa-file-word text-blue-500 w-5"></i> 1. Rapor (Word/PDF)
+                            </a>
+                            <a href="#sunum" class="block px-4 py-3 text-sm text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-700 dark:hover:text-brand-400 border-b border-slate-100 dark:border-slate-700 transition-colors menu-link">
+                                <i class="fa-solid fa-file-powerpoint text-orange-500 w-5"></i> 2. Sunum (PowerPoint)
+                            </a>
+                            <a href="#kod" class="block px-4 py-3 text-sm text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-700 dark:hover:text-brand-400 transition-colors menu-link">
+                                <i class="fa-solid fa-file-zipper text-slate-500 dark:text-slate-400 w-5"></i> 3. Kodlar (Zip/Rar)
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#sss" class="text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 font-medium transition-colors flex items-center gap-1.5 menu-link">
+                        <i class="fa-solid fa-comments"></i> S.S.S.
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button id="theme-toggle" class="p-2 text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 focus:outline-none transition-transform active:scale-95" title="Gece/Gündüz Modu">
+                        <i id="theme-icon" class="fa-solid fa-moon text-xl"></i>
+                    </button>
+                    
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 focus:outline-none p-2 transition-transform active:scale-95">
+                            <i class="fa-solid fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="md:hidden absolute w-full shadow-lg z-40 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 mobile-menu-wrapper">
+            <div class="mobile-menu-inner px-4 pt-2 pb-6 space-y-1">
+                <a href="#genel" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors menu-link">
+                    <i class="fa-solid fa-circle-info w-6 text-brand-600 dark:text-brand-500 text-center"></i> Genel Bilgiler
+                </a>
+                <a href="#puanlama" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors menu-link">
+                    <i class="fa-solid fa-star-half-stroke w-6 text-brand-600 dark:text-brand-500 text-center"></i> Puanlama
+                </a>
+                <a href="#teslim" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors menu-link">
+                    <i class="fa-solid fa-paper-plane w-6 text-brand-600 dark:text-brand-500 text-center"></i> Teslim Süreci
+                </a>
+                
+                <div class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300">
+                    <i class="fa-solid fa-folder-tree w-6 text-brand-600 dark:text-brand-500 text-center"></i> Dosya Kuralları:
+                </div>
+                <div class="pl-8 space-y-1 pb-2">
+                    <a href="#rapor" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 border-l-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-colors menu-link"><i class="fa-solid fa-file-word text-blue-500 w-5"></i> 1. Rapor (Word)</a>
+                    <a href="#sunum" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 border-l-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-colors menu-link"><i class="fa-solid fa-file-powerpoint text-orange-500 w-5"></i> 2. Sunum (PPT)</a>
+                    <a href="#kod" class="block px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 border-l-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 transition-colors menu-link"><i class="fa-solid fa-file-zipper text-slate-500 dark:text-slate-400 w-5"></i> 3. Kodlar (Zip/Rar)</a>
+                </div>
+
+                <a href="#sss" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors menu-link">
+                    <i class="fa-solid fa-comments w-6 text-brand-600 dark:text-brand-500 text-center"></i> Sıkça Sorulan Sorular
+                </a>
+                <a href="#iletisim" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors menu-link">
+                    <i class="fa-solid fa-envelope-open-text w-6 text-brand-600 dark:text-brand-500 text-center"></i> İletişim
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="scroll-progress"></div>
+
+    <section class="pt-32 pb-20 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white relative overflow-hidden transition-colors duration-500">
+        <div class="absolute top-10 left-10 text-white/5 text-6xl transform -rotate-12 animate-pulse"><i class="fa-solid fa-code"></i></div>
+        <div class="absolute top-40 right-10 md:right-24 text-white/5 text-8xl transform rotate-12"><i class="fa-solid fa-database"></i></div>
+        <div class="absolute -bottom-10 left-1/4 text-white/5 text-9xl transform rotate-45"><i class="fa-solid fa-laptop-code"></i></div>
+        <div class="absolute top-24 right-1/3 text-white/5 text-5xl transform -rotate-12 animate-pulse"><i class="fa-solid fa-server"></i></div>
+        <div class="absolute bottom-20 right-1/4 text-white/5 text-7xl transform rotate-12"><i class="fa-solid fa-microchip"></i></div>
+
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+            <div class="inline-block mb-6 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-semibold tracking-widest uppercase backdrop-blur-sm shadow-sm text-brand-100">
+                <i class="fa-solid fa-building-columns text-brand-200 mr-1.5"></i> Karacabey MYO
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight drop-shadow-lg text-white">Sistem Analizi ve Tasarımı</h1>
+            <h3 class="text-2xl md:text-3xl font-light mb-10 text-brand-100 drop-shadow-md">Bitirme Projesi Yardımcısı</h3>
+            
+            <div class="inline-flex items-center gap-4 bg-white/10 px-6 py-4 rounded-2xl backdrop-blur-md border border-white/20 shadow-xl transition-all hover:bg-white/20 hover:scale-105 duration-300 cursor-default">
+                <img src="https://uludag.edu.tr/dosyalar/karacabey/Fotograf/AkademikPersonel/koraycoskun.jpg" 
+                     onerror="this.src='https://ui-avatars.com/api/?name=Koray+Coskun&background=0ea5e9&color=fff'" 
+                     alt="Öğr. Gör. Koray Çoşkun" 
+                     class="w-14 h-14 rounded-full border-2 border-brand-200 object-cover object-top shadow-lg bg-white">
+                <div class="text-left">
+                    <div class="text-[10px] uppercase tracking-widest text-brand-200 font-semibold mb-0.5">Dersi Veren</div>
+                    <div class="font-bold text-lg md:text-xl leading-none tracking-wide text-white drop-shadow-sm">Öğr. Gör. Koray ÇOŞKUN</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <section id="genel" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 reveal">
+                <div class="bg-brand-100 dark:bg-brand-900/50 p-3 rounded-lg transition-colors duration-500"><i class="fa-solid fa-circle-info text-brand-700 dark:text-brand-400 text-xl section-icon"></i></div>
+                <h2 class="text-3xl font-bold text-slate-800 dark:text-white transition-colors duration-500">Genel Bilgiler</h2>
+            </div>
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-slate-700 leading-relaxed text-slate-600 dark:text-slate-300 text-lg reveal delay-100 transition-colors duration-500">
+                <p class="mb-4">Bu yönergenin amacı, Bursa Uludağ Üniversitesi Karacabey Meslek Yüksekokulu, Bilgisayar Teknolojileri Bölümü, Bilgisayar Programcılığı Programındaki Sistem Analizi ve Tasarımı dersi için Final Projesi hazırlama ve teslim süreçlerini standartlaştırmaktır.</p>
+                <p>Proje Ödevi kapsamında öğrencilerin bir yazılım uygulaması geliştirmesi beklenmektedir. Hazırlanan bu uygulama ve dokümantasyonlar, proje yönetimi disiplini kapsamında incelenerek değerlendirilecektir. Öğrencilere proje yönetimi hakkında mesleki kazanım sağlamak temel hedeftir.</p>
+            </div>
+        </section>
+
+        <section id="puanlama" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 reveal">
+                <div class="bg-brand-100 dark:bg-brand-900/50 p-3 rounded-lg transition-colors duration-500"><i class="fa-solid fa-star-half-stroke text-brand-700 dark:text-brand-400 text-xl section-icon"></i></div>
+                <h2 class="text-3xl font-bold text-slate-800 dark:text-white transition-colors duration-500">Puanlama ve Değerlendirme</h2>
+            </div>
+            <p class="text-slate-600 dark:text-slate-400 mb-6 text-lg reveal delay-100 transition-colors duration-500">Proje Ödev Teslim Dosyası bir bütün olarak değerlendirilecektir. Hesaplanan toplam puan, <strong>Sistem Analizi ve Tasarımı dersi Final sınav notu olarak</strong> ilan edilecektir.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700 text-center hover:shadow-md transition-all duration-500 reveal delay-100">
+                    <div class="text-4xl font-black text-brand-700 dark:text-brand-400 mb-2 transition-colors duration-500">35<span class="text-xl text-slate-400 font-medium">P</span></div>
+                    <div class="font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-500">Proje Rapor Dosyası</div>
+                    <div class="text-sm text-slate-500 dark:text-slate-400 mt-1 transition-colors duration-500">Word veya PDF formatı</div>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700 text-center hover:shadow-md transition-all duration-500 reveal delay-200">
+                    <div class="text-4xl font-black text-brand-700 dark:text-brand-400 mb-2 transition-colors duration-500">10<span class="text-xl text-slate-400 font-medium">P</span></div>
+                    <div class="font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-500">Proje Sunum Dosyası</div>
+                    <div class="text-sm text-slate-500 dark:text-slate-400 mt-1 transition-colors duration-500">PowerPoint formatı</div>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700 text-center hover:shadow-md transition-all duration-500 reveal delay-300">
+                    <div class="text-4xl font-black text-brand-700 dark:text-brand-400 mb-2 transition-colors duration-500">10<span class="text-xl text-slate-400 font-medium">P</span></div>
+                    <div class="font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-500">Sunumun Yapılması</div>
+                    <div class="text-sm text-slate-500 dark:text-slate-400 mt-1 transition-colors duration-500">Sözel anlatım (5-10 dk)</div>
+                </div>
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700 text-center hover:shadow-md transition-all duration-500 reveal delay-400">
+                    <div class="text-4xl font-black text-brand-700 dark:text-brand-400 mb-2 transition-colors duration-500">45<span class="text-xl text-slate-400 font-medium">P</span></div>
+                    <div class="font-semibold text-slate-700 dark:text-slate-200 transition-colors duration-500">Kaynak Kodlar</div>
+                    <div class="text-sm text-slate-500 dark:text-slate-400 mt-1 transition-colors duration-500">Çalışan uygulama dosyası</div>
+                </div>
+            </div>
+
+            <div class="bg-red-50 dark:bg-red-900/20 rounded-2xl p-8 border border-red-100 dark:border-red-800/30 reveal delay-200 transition-colors duration-500">
+                <h3 class="text-xl font-bold text-red-800 dark:text-red-400 mb-4 flex items-center gap-2 transition-colors duration-500">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Önemli Uyarılar ve Puan Kesintileri
+                </h3>
+                <ul class="space-y-4 text-red-700 dark:text-red-300 transition-colors duration-500">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-clock mt-1 text-red-500"></i>
+                        <div>
+                            <strong>Zamanında Teslim Zorunluluğu:</strong> Final Sınavı günü bitimine kadar gönderilmeyen projeler kesinlikle değerlendirmeye alınmayacaktır.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-calendar-minus mt-1 text-red-500"></i>
+                        <div>
+                            <strong>Konu Belirleme Gecikmesi:</strong> Belirlenen tarihler arasında proje konusunu bildirmeyen öğrencilerin projeleri, 95 Puan (-5 Puan eksik) üzerinden değerlendirilmeye başlanacaktır. Devam eden gecikmelerde her hafta için ekstra -5 puan düşülecektir.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-copy mt-1 text-red-500"></i>
+                        <div>
+                            <strong>Özgünlük ve Kopya (Benzerlik) Cezası:</strong> Proje teslimlerinde özgünlük esastır. Aynı konu seçilmiş olsa dahi içerik ve kodlama birebir aynı olamaz. Uygulama kodlarının birbirinin aynısı olduğu tespit edilen farklı projeler, 90 Puan (-10 Puan eksik) üzerinden değerlendirilecektir.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-users-slash mt-1 text-red-500"></i>
+                        <div>
+                            <strong>Ekip Teslim Sorumluluğu:</strong> Ekip üyelerinin proje rapor içerikleri birebir aynı olmalıdır; ancak teslim işlemini yapmak her öğrencinin kendi sorumluluğundadır. Yalnızca teslim işlemini <span class="term-tooltip" data-tooltip="Uludağ Üniversitesi Kurumsal Eğitim Yönetim Sistemi">UKEY</span>'den gerçekleştiren öğrenci notlandırılacaktır. Diğer üyeler teslim yapmazsa not alamazlar.
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-robot mt-1 text-red-500"></i>
+                        <div>
+                            <strong>Yapay Zeka (ChatGPT vb.) Kullanımı:</strong> Yapay zeka araçları yalnızca öğrenme, fikir edinme ve kavramsal araştırma için kullanılabilir. Kaynak kodların doğrudan bu araçlardan alınması uygun değildir ve değerlendirmede kodun öğrenci tarafından geliştirilip geliştirilmediği dikkate alınacaktır.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="teslim" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 reveal">
+                <div class="bg-brand-100 dark:bg-brand-900/50 p-3 rounded-lg transition-colors duration-500"><i class="fa-solid fa-paper-plane text-brand-700 dark:text-brand-400 text-xl section-icon"></i></div>
+                <h2 class="text-3xl font-bold text-slate-800 dark:text-white transition-colors duration-500">Projenin Teslim Süreci</h2>
+            </div>
+            
+            <p class="text-slate-600 dark:text-slate-400 mb-8 text-lg reveal delay-100 transition-colors duration-500">Projenizin, mesleki kariyeriniz açısından önemli fırsatlar oluşturabilecek nitelikte olduğu bilinciyle teslim sürecine özen gösterilmesi beklenmektedir. Teslim adımları sırasıyla aşağıda belirtilmiştir:</p>
+
+            <div class="relative border-l-4 border-slate-200 dark:border-slate-700 ml-4 py-2 transition-colors duration-500" id="timeline-container">
+                <div class="absolute -left-[4px] top-0 w-1 bg-brand-500 transition-all duration-75 ease-linear" id="timeline-progress" style="height: 0%;"></div>
+                
+                <div class="mb-10 ml-8 relative reveal delay-100 timeline-item">
+                    <div class="timeline-circle absolute -left-[50px] top-1 bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 border-4 border-slate-50 dark:border-slate-900 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-500 z-10">1</div>
+                    <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 transition-colors duration-500 timeline-title">GitHub Repository (Proje Alanı) Oluşturulması</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-2 transition-colors duration-500">Üniversite öğrenci e-posta hesabınız ile oluşturulmuş <span class="term-tooltip" data-tooltip="Yazılım projeleri için kullanılan versiyon kontrol ve kod barındırma platformu.">GitHub</span> profiliniz üzerinden bir proje (repository) oluşturulmalıdır. Tüm belgeler eksiksiz olarak bu alanda yer almalıdır.</p>
+                    
+                    <div class="mt-3 bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-sm zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+                        
+                        <div class="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-1 transition-colors duration-500"><i class="fa-brands fa-github text-base"></i> Bknz: GitHub Repository Görünümü</div>
+                        <div class="border border-slate-200 dark:border-slate-700 rounded-md overflow-hidden text-xs transition-colors duration-500">
+                            <div class="bg-slate-50 dark:bg-slate-900/50 p-2 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center transition-colors duration-500">
+                                <div class="font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1">
+                                    <i class="fa-regular fa-bookmark text-slate-400"></i> ogrenci_adi / sistem-analizi-projesi
+                                </div>
+                                <span class="px-2 py-0.5 border border-slate-300 dark:border-slate-600 rounded-full text-[10px] text-slate-500 dark:text-slate-400">Public</span>
+                            </div>
+                            <div class="p-2 space-y-1.5 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors duration-500">
+                                <div class="flex justify-between items-center"><div class="flex items-center gap-1.5"><i class="fa-solid fa-folder text-blue-300 dark:text-blue-500"></i> Kaynak_Kodlar</div><span class="text-slate-400 dark:text-slate-500 text-[10px]">Initial commit</span></div>
+                                <div class="flex justify-between items-center"><div class="flex items-center gap-1.5"><i class="fa-solid fa-file-pdf text-red-400"></i> 123456789_Rapor.pdf</div><span class="text-slate-400 dark:text-slate-500 text-[10px]">Rapor eklendi</span></div>
+                                <div class="flex justify-between items-center"><div class="flex items-center gap-1.5"><i class="fa-solid fa-file-powerpoint text-orange-400"></i> 123456789_Sunum.pptx</div><span class="text-slate-400 dark:text-slate-500 text-[10px]">Sunum eklendi</span></div>
+                                <div class="flex justify-between items-center"><div class="flex items-center gap-1.5"><i class="fa-solid fa-file-lines text-slate-400"></i> BENIOKU.txt</div><span class="text-slate-400 dark:text-slate-500 text-[10px]">Docs updated</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10 ml-8 relative reveal delay-200 timeline-item">
+                    <div class="timeline-circle absolute -left-[50px] top-1 bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 border-4 border-slate-50 dark:border-slate-900 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-500 z-10">2</div>
+                    <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 transition-colors duration-500 timeline-title">Dosyaların Sıkıştırılması (ZIP/RAR)</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-2 transition-colors duration-500">GitHub profilinizde yer alan tüm dosyalar tek bir klasör altında toplanıp sıkıştırılmış dosya (.zip veya .rar) haline getirilmelidir.</p>
+                    <div class="bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-400 p-3 rounded-md text-sm inline-block font-medium mb-2 transition-colors duration-500">
+                        <i class="fa-solid fa-circle-info mr-2"></i> İsimlendirme Kuralı: Dosya ismi sadece okul numaranız olmalıdır. (Örn: 123456789.zip)
+                    </div>
+                    
+                    <div class="mt-3 bg-slate-800 dark:bg-slate-950 p-4 rounded-lg shadow-sm max-w-sm text-slate-300 font-mono text-xs border border-transparent dark:border-slate-800 zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-slate-700 text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                        <div class="text-brand-400 font-bold mb-3 flex items-center gap-2"><i class="fa-regular fa-folder-open text-base"></i> Bknz: Örnek Sıkıştırılmış Yapı</div>
+                        <div class="ml-1 text-sm">
+                            <div class="text-white flex items-center"><i class="fa-solid fa-file-zipper text-brand-500 mr-2 text-lg"></i>123456789.zip</div>
+                            <div class="ml-2 border-l border-slate-600 pl-4 py-2 mt-1 space-y-2">
+                                <div class="flex items-center hover:text-white transition-colors duration-200"><i class="fa-solid fa-file-pdf text-red-400 mr-2"></i>123456789_Rapor.pdf</div>
+                                <div class="flex items-center hover:text-white transition-colors duration-200"><i class="fa-solid fa-file-powerpoint text-orange-400 mr-2"></i>123456789_Sunum.pptx</div>
+                                <div class="text-white flex items-center"><i class="fa-solid fa-folder text-brand-400 mr-2"></i>Kaynak_Kodlar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ml-8 relative reveal delay-300 timeline-item pb-4">
+                    <div class="timeline-circle absolute -left-[50px] top-1 bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 border-4 border-slate-50 dark:border-slate-900 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-500 z-10">3</div>
+                    <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2 transition-colors duration-500 timeline-title">UKEY Sistemine Gönderim Yapılması</h3>
+                    <p class="text-slate-600 dark:text-slate-400 mb-3 transition-colors duration-500">Ders materyalleri içerisinde bulunan "Ödev Gönderim Şablonu" doldurulmalı ve Final Sınavı günü bitimine kadar <span class="term-tooltip" data-tooltip="Uludağ Üniversitesi Kurumsal Eğitim Yönetim Sistemi">UKEY</span> sistemindeki <strong>"Proje Ödevi"</strong> adlı etkinliğe yüklenmelidir.</p>
+                    
+                    <div class="mt-2 mb-4 bg-white dark:bg-slate-800 p-5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm text-sm max-w-lg zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                        <div class="text-sm font-bold text-brand-700 dark:text-brand-400 mb-3 flex items-center gap-2 transition-colors duration-500"><i class="fa-regular fa-file-word text-base"></i> Bknz: UKEY Şablonunda Doldurulacaklar</div>
+                        <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-2 ml-1 text-xs sm:text-sm transition-colors duration-500">
+                            <li><span class="font-medium text-slate-800 dark:text-slate-200">Proje GitHub Linki:</span> <span class="text-slate-500 dark:text-slate-500">(Herkese açık olmalı)</span></li>
+                            <li><span class="font-medium text-slate-800 dark:text-slate-200">Ekip Arkadaşı ve Ekip Adı:</span> <span class="text-slate-500 dark:text-slate-500">(Varsa)</span></li>
+                            <li><span class="font-medium text-slate-800 dark:text-slate-200">Proje Açıklaması:</span> <span class="text-slate-500 dark:text-slate-500">(Kısaca ne işe yaradığı)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/30 p-4 rounded-lg text-amber-800 dark:text-amber-400 transition-colors duration-500">
+                        <h4 class="font-bold mb-2 flex items-center"><i class="fa-solid fa-link mr-2"></i> Erişim Uyarısı</h4>
+                        <p class="text-sm">Word şablonu içerisinde beyan ettiğiniz bilgilerin ve GitHub bağlantı adresinin doğruluğu tamamen sizin sorumluluğunuzdadır. Bağlantıya erişim sağlanamaması durumunda projeniz <strong>değerlendirmeye alınamayacaktır.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kurallar" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 reveal">
+                <div class="bg-brand-100 dark:bg-brand-900/50 p-3 rounded-lg transition-colors duration-500"><i class="fa-solid fa-folder-tree text-brand-700 dark:text-brand-400 text-xl section-icon"></i></div>
+                <h2 class="text-3xl font-bold text-slate-800 dark:text-white transition-colors duration-500">Proje Dosyası Hazırlama Kuralları ve İçerikleri</h2>
+            </div>
+
+            <div class="space-y-12">
+                
+                <div id="rapor" class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm border border-slate-200 dark:border-slate-700 scroll-mt-24 reveal transition-colors duration-500">
+                    <div class="flex items-center gap-4 border-b border-slate-100 dark:border-slate-700 pb-4 mb-6 transition-colors duration-500">
+                        <div class="bg-blue-100 dark:bg-blue-900/40 p-3 rounded-xl transition-colors duration-500">
+                            <i class="fa-solid fa-file-word text-blue-600 dark:text-blue-400 text-3xl section-icon transition-colors duration-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800 dark:text-white transition-colors duration-500">1. Proje Rapor Dosyası (Word/PDF)</h3>
+                            <p class="text-slate-500 dark:text-slate-400 transition-colors duration-500">Akademik yazım kurallarına uygun, 5-150 sayfa arası uzunlukta.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-900 dark:text-brand-300 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2 transition-colors duration-500">Sayfa Düzeni ve Yazım Kuralları</h4>
+                            <ul class="detailed-list text-slate-600 dark:text-slate-400 text-sm transition-colors duration-500">
+                                
+                                <li class="pb-2">
+                                    <strong>Yazı Tipi ve Formatı:</strong> Times New Roman, 12 punto. Metin iki yana yaslı (justify) olmalıdır. <strong>Başlıklar:</strong> Ana başlıklar BÜYÜK HARF ve <strong>koyu (bold)</strong>.
+                                    
+                                    <div class="mt-3 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[280px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-2 flex items-center gap-1 transition-colors duration-500"><i class="fa-solid fa-font"></i> Bknz: Yazı Tipi ve Başlık Düzeni</div>
+                                        <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 p-4 rounded text-xs font-serif text-justify text-slate-800 dark:text-slate-300 leading-relaxed transition-colors duration-500">
+                                            <div class="font-bold text-sm mb-1 uppercase text-slate-900 dark:text-white">1. ANA BAŞLIK (12 PT)</div>
+                                            <div class="font-bold mt-2 mb-1 text-slate-800 dark:text-slate-200">1.1. Alt Başlık (12 PT)</div>
+                                            <p>Bu metin Times New Roman, 12 punto ve iki yana yaslı olarak yazılmıştır. Paragrafın sağ ve sol kenarları hizalıdır.</p>
+                                        </div>
+                                    </div>
+                                </li>
+                                
+                                <li class="pb-2">
+                                    <strong>Kenar Boşlukları:</strong> Sol kenardan 4 cm; Üst, Alt ve Sağ kenarlardan 3 cm boşluk bırakılmalıdır.
+                                    
+                                    <div class="mt-3 bg-slate-50 dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[250px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-4 flex items-center gap-1 transition-colors duration-500"><i class="fa-regular fa-file-lines"></i> Bknz: Kenar Boşlukları</div>
+                                        <div class="relative bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 w-40 h-56 mx-auto shadow-sm transition-colors duration-500">
+                                            <div class="absolute top-0 left-0 w-full h-4 bg-red-100 dark:bg-red-900/40 border-b border-red-300 dark:border-red-800/50 flex items-center justify-center text-[10px] text-red-600 dark:text-red-400">3 cm</div>
+                                            <div class="absolute bottom-0 left-0 w-full h-4 bg-red-100 dark:bg-red-900/40 border-t border-red-300 dark:border-red-800/50 flex items-center justify-center text-[10px] text-red-600 dark:text-red-400">3 cm</div>
+                                            <div class="absolute top-0 right-0 w-4 h-full bg-red-100 dark:bg-red-900/40 border-l border-red-300 dark:border-red-800/50 flex items-center justify-center text-[10px] text-red-600 dark:text-red-400" style="writing-mode: vertical-rl;">3 cm</div>
+                                            <div class="absolute top-0 left-0 w-5 h-full bg-blue-100 dark:bg-blue-900/40 border-r border-blue-300 dark:border-blue-800/50 flex items-center justify-center text-[10px] text-blue-600 dark:text-blue-400" style="writing-mode: vertical-rl;">4 cm (Cilt Payı)</div>
+                                            <div class="absolute top-6 left-7 right-6 bottom-6 flex flex-col gap-2 p-1">
+                                                <div class="h-1 bg-slate-200 dark:bg-slate-600 w-full transition-colors duration-500"></div>
+                                                <div class="h-1 bg-slate-200 dark:bg-slate-600 w-full transition-colors duration-500"></div>
+                                                <div class="h-1 bg-slate-200 dark:bg-slate-600 w-5/6 transition-colors duration-500"></div>
+                                                <div class="h-1 bg-slate-200 dark:bg-slate-600 w-full mt-2 transition-colors duration-500"></div>
+                                                <div class="h-1 bg-slate-200 dark:bg-slate-600 w-full transition-colors duration-500"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                
+                                <li class="pb-2">
+                                    <strong>Sayfa Numaralandırması:</strong> Kapak, Özet, İçindekiler ve Kaynakça bölümleri <u>hariç</u> olmak üzere ardışık numaralandırılmalıdır. Numaralar alt kenardan 2 cm yukarıda ve sayfanın <strong>sağ alt köşesinde</strong> yer almalıdır.
+                                    
+                                    <div class="mt-3 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[250px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-2 transition-colors duration-500"><i class="fa-solid fa-list-ol"></i> Bknz: Sayfa Numarası</div>
+                                        <div class="border border-slate-300 dark:border-slate-600 h-24 bg-slate-50 dark:bg-slate-800 relative rounded-sm flex flex-col justify-end overflow-hidden transition-colors duration-500">
+                                            <div class="w-full flex justify-end px-4 pb-3 text-xs font-bold text-slate-800 dark:text-slate-300">1</div>
+                                            <div class="absolute bottom-3 left-0 w-full border-t border-slate-200 dark:border-slate-600 border-dashed transition-colors duration-500"></div>
+                                            <div class="absolute bottom-0 right-2 text-[10px] text-red-500 dark:text-red-400 transition-colors duration-500">2 cm</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                
+                                <li>
+                                    <strong>Görsel ve Tablolar:</strong> Tablolar sade olmalı, internetten alınan görseller net olmalı ve sayfayı bozmamalıdır. Tümü numaralandırılmalı ve başlıklandırılmalıdır.
+                                    
+                                    <div class="mt-3 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[250px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-2 transition-colors duration-500"><i class="fa-regular fa-image"></i> Bknz: Görsel İsimlendirme</div>
+                                        <div class="border border-slate-200 dark:border-slate-600 h-20 bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 mb-2 rounded transition-colors duration-500"><i class="fa-solid fa-chart-pie text-2xl"></i></div>
+                                        <div class="text-center text-xs font-medium text-slate-700 dark:text-slate-400 transition-colors duration-500">Şekil 1: Sistemin Genel Mimari Şeması</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-900 dark:text-brand-300 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2 transition-colors duration-500">Rapor İçerik Başlıkları (Zorunlu)</h4>
+                            <ol class="list-decimal list-inside text-slate-600 dark:text-slate-400 text-sm space-y-4 transition-colors duration-500">
+                                
+                                <li>
+                                    <strong>Kapak Sayfası:</strong> İlgili şablona uygun kapak düzeni.
+                                    
+                                    <div class="mt-2 ml-4 flex gap-3 items-center">
+                                        <div class="p-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded text-xs text-center w-48 flex flex-col justify-between shadow-sm transition-colors duration-500 zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50" onclick="openZoomModal(this)">
+                                            <div class="zoom-icon-wrapper absolute top-1 right-1 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-6 h-6 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-[10px]"></i></div>
+
+                                            <div class="font-bold mb-2 text-slate-800 dark:text-slate-200 transition-colors duration-500">T.C.<br>BURSA ULUDAĞ ÜNİ.</div>
+                                            <div class="text-brand-700 dark:text-brand-400 font-bold text-sm my-4 uppercase transition-colors duration-500">PROJE ADI</div>
+                                            <div class="text-slate-600 dark:text-slate-400 mb-3 font-medium transition-colors duration-500">Projeyi Hazırlayan(lar):<br><span class="font-normal text-[11px]">İsim Soyisim - Numara</span></div>
+                                            <div class="text-slate-600 dark:text-slate-400 font-medium transition-colors duration-500">Proje Danışmanı:<br><span class="font-normal text-[11px]">Öğr. Gör. Koray ÇOŞKUN</span></div>
+                                            <div class="mt-4 text-slate-400 dark:text-slate-500 transition-colors duration-500">Yıl, Bursa</div>
+                                        </div>
+                                        <div class="text-xs text-brand-600 dark:text-brand-400 italic transition-colors duration-500"><i class="fa-solid fa-arrow-left mr-1"></i> Bknz: Kapakta istenenler.</div>
+                                    </div>
+                                </li>
+                                
+                                <li class="pb-2">
+                                    <strong>İçindekiler:</strong> Word'ün otomatik içindekiler özelliği ile hazırlanması tavsiye edilir.
+                                    
+                                    <div class="mt-3 ml-4 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[280px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-2 transition-colors duration-500"><i class="fa-solid fa-list"></i> Bknz: İçindekiler Formatı</div>
+                                        <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 p-3 rounded text-xs text-slate-700 dark:text-slate-300 font-mono transition-colors duration-500">
+                                            <div class="flex justify-between mb-1.5"><span class="font-semibold text-slate-900 dark:text-slate-100">ÖZET</span><span>i</span></div>
+                                            <div class="flex justify-between mb-1.5"><span class="font-semibold text-slate-900 dark:text-slate-100">1. GİRİŞ</span><span>1</span></div>
+                                            <div class="flex justify-between mb-1.5"><span class="font-semibold text-slate-900 dark:text-slate-100">2. DETAYLI GELİŞME</span><span>2</span></div>
+                                            <div class="flex justify-between pl-4 text-slate-500 dark:text-slate-400"><span>2.1. Planlama</span><span>3</span></div>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="inline"><strong>Özet, Giriş ve Sonuç Bölümleri:</strong></div>
+                                    <div class="ml-4 mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed transition-colors duration-500">
+                                        <span class="font-bold text-slate-700 dark:text-slate-300">Özet:</span> Maks. 1 sayfa (Amaç, yöntem, sonuç kısaca).<br>
+                                        <span class="font-bold text-slate-700 dark:text-slate-300">1. Giriş:</span> Konu, amaç, kapsam ve problem tanımı.<br>
+                                        <span class="font-bold text-slate-700 dark:text-slate-300">3. Sonuç:</span> Bulgular, hedefler, sorunlar ve çözümler.
+                                    </div>
+                                    
+                                    <div class="mt-3 ml-4 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[320px] flex gap-4 items-center transition-colors duration-500 zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="w-20 h-28 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 flex flex-col p-2 shadow-sm transition-colors duration-500">
+                                            <div class="h-2 bg-slate-400 dark:bg-slate-500 w-1/2 mb-3 transition-colors duration-500"></div>
+                                            <div class="h-1.5 bg-slate-200 dark:bg-slate-600 w-full mb-1.5 transition-colors duration-500"></div>
+                                            <div class="h-1.5 bg-slate-200 dark:bg-slate-600 w-full mb-1.5 transition-colors duration-500"></div>
+                                            <div class="h-1.5 bg-slate-200 dark:bg-slate-600 w-3/4 transition-colors duration-500"></div>
+                                        </div>
+                                        <div class="text-xs text-brand-700 dark:text-brand-400 font-medium italic transition-colors duration-500"><i class="fa-solid fa-arrow-left"></i> Bknz: Bu 3 bölüm standart metin sayfaları olarak iki yana yaslı yazılır.</div>
+                                    </div>
+                                </li>
+
+                                <li><strong>2. Detaylı Gelişme:</strong> (Ayrıntılar alt kutucukta verilmiştir)</li>
+                                
+                                <li>
+                                    <strong>4. Kaynakça:</strong> APA formatı gibi belirli bir düzende yazılmalıdır. Metin içinde atıflar köşeli parantez ile belirtilir.
+                                    
+                                    <div class="mt-3 ml-4 bg-yellow-50 dark:bg-yellow-900/20 p-5 rounded-lg border border-yellow-200 dark:border-yellow-800/40 text-xs text-slate-700 dark:text-slate-300 shadow-sm max-w-[320px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-yellow-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600 dark:text-yellow-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="font-bold text-yellow-800 dark:text-yellow-400 mb-3 flex items-center gap-2 transition-colors duration-500"><i class="fa-solid fa-quote-left text-base"></i> Bknz: Atıf ve Kaynakça (APA)</div>
+                                        <div class="mb-4 pl-3 border-l-2 border-yellow-400 dark:border-yellow-600 italic transition-colors duration-500 text-sm">
+                                            "Günümüzde web tabanlı sistemler hızla yaygınlaşmaktadır <strong>[1]</strong>."
+                                        </div>
+                                        <div class="border-t border-yellow-200 dark:border-yellow-800/40 pt-3 transition-colors duration-500 text-xs">
+                                            <div class="font-bold text-yellow-800 dark:text-yellow-400 mb-1 transition-colors duration-500">Kaynaklar Bölümü:</div>
+                                            <div>[1] Yılmaz, A. (2025). <em>Sistem Analizi Temelleri</em>. Bursa.</div>
+                                        </div>
+                                    </div>
+                                </li>
+                                
+                                <li>
+                                    <strong>5. Ekran Görüntüleri:</strong> Arayüz görüntüleri açıklayıcı başlıklarla verilmelidir.
+                                    
+                                    <div class="mt-3 ml-4 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[280px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-3 transition-colors duration-500"><i class="fa-solid fa-desktop"></i> Bknz: Ekran Görüntüsü Eklenmesi</div>
+                                        <div class="border border-slate-300 dark:border-slate-600 h-28 bg-slate-100 dark:bg-slate-800 rounded-md flex flex-col overflow-hidden mb-2 shadow-inner transition-colors duration-500">
+                                            <div class="bg-slate-300 dark:bg-slate-700 h-4 w-full flex items-center px-2 gap-1.5 transition-colors duration-500"><div class="w-2 h-2 rounded-full bg-red-400"></div><div class="w-2 h-2 rounded-full bg-yellow-400"></div><div class="w-2 h-2 rounded-full bg-green-400"></div></div>
+                                            <div class="flex-1 p-2 flex gap-2">
+                                                <div class="w-1/4 h-full bg-slate-200 dark:bg-slate-600 rounded-sm transition-colors duration-500"></div>
+                                                <div class="w-3/4 h-full bg-white dark:bg-slate-900 rounded-sm border border-slate-200 dark:border-slate-700 transition-colors duration-500"></div>
+                                            </div>
+                                        </div>
+                                        <div class="text-center text-[10px] font-medium text-slate-700 dark:text-slate-400 transition-colors duration-500">Şekil 15: Yönetici Paneli Arayüzü</div>
+                                    </div>
+                                </li>
+                                
+                                <li>
+                                    <strong>6. Uygulamaya Ait Kodlar:</strong> Bölüm bazında ayrılarak okunabilir düzende eklenmelidir.
+                                    
+                                    <div class="mt-3 ml-4 bg-slate-800 dark:bg-slate-950 p-4 rounded-lg shadow-sm max-w-[280px] border border-transparent dark:border-slate-800 transition-colors duration-500">
+                                        <div class="text-xs font-bold text-blue-400 mb-2 transition-colors duration-500"><i class="fa-solid fa-code"></i> Bknz: Kod Bölümü</div>
+                                        <div class="text-[11px] text-slate-300 font-mono transition-colors duration-500">
+                                            <span class="text-green-400">// Veritabanı Bağlantısı</span><br>
+                                            $conn = new mysqli($host, $user);<br>
+                                            if ($conn->connect_error) { ... }
+                                        </div>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-slate-50 dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                        <h4 class="font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-200 dark:border-slate-700 pb-2 transition-colors duration-500">Bölüm 2: "Detaylı Gelişme" İçeriği Nasıl Olmalıdır?</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 transition-colors duration-500">Detaylı gelişme bölümü, yapılan çalışmaların ve proje yönetimi sürecinin anlatıldığı en kritik ana bölümdür. Aşağıdaki alt başlıkları ve içerikleri barındırması zorunludur:</p>
+                        
+                        <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-6 ml-4 list-disc marker:text-brand-500 dark:marker:text-brand-400 transition-colors duration-500">
+                            <li>
+                                <div><strong>Planlama:</strong> Proje kapsamı, kaynakların belirlenmesi, maliyet kestirimi, ekip yapısı, izleme planı. Ayrıca tercih edilen süreç modeli ve <span class="term-tooltip" data-tooltip="Proje adımlarını ve zamanlamasını gösteren çubuk grafik aracı.">Gantt Şeması</span> ile haftalık ilerleyiş (Zaman-İş planı) bulunmalıdır.</div>
+                                
+                                <div class="mt-3 bg-white dark:bg-slate-800 p-5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[400px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                    <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                    <div class="text-sm font-bold text-brand-700 dark:text-brand-400 mb-4 flex items-center gap-2 transition-colors duration-500"><i class="fa-solid fa-chart-gantt"></i> Bknz: Örnek Gantt Şeması</div>
+                                    <div class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 transition-colors duration-500">
+                                        <div class="flex items-center gap-3"><div class="w-20 font-medium text-slate-800 dark:text-slate-200">1. Hafta</div><div class="h-5 bg-blue-500 dark:bg-blue-600 rounded-md w-1/3 flex items-center px-2 text-white text-[10px] transition-colors duration-500">Analiz</div></div>
+                                        <div class="flex items-center gap-3"><div class="w-20 font-medium text-slate-800 dark:text-slate-200">2. Hafta</div><div class="w-1/4"></div><div class="h-5 bg-indigo-500 dark:bg-indigo-600 rounded-md w-1/3 flex items-center px-2 text-white text-[10px] transition-colors duration-500">Tasarım</div></div>
+                                        <div class="flex items-center gap-3"><div class="w-20 font-medium text-slate-800 dark:text-slate-200">3-4. Hafta</div><div class="w-1/2"></div><div class="h-5 bg-teal-500 dark:bg-teal-600 rounded-md w-5/12 flex items-center px-2 text-white text-[10px] transition-colors duration-500">Kodlama</div></div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div><strong>Çözümleme/Analiz:</strong> Analiz raporu, düz metin açıklamaları, karar tabloları ve <span class="term-tooltip" data-tooltip="Sistem içindeki verinin nasıl hareket ettiğini ve işlendiğini gösteren diyagramlar.">veri akış şemaları</span>.</div>
+                                
+                                <div class="mt-3 bg-white dark:bg-slate-800 p-5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[500px] overflow-x-auto zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                    <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                    <div class="text-sm font-bold text-brand-700 dark:text-brand-400 mb-4 flex items-center gap-2 transition-colors duration-500"><i class="fa-solid fa-diagram-project"></i> Bknz: Örnek Veri Akış Şeması</div>
+                                    <div class="flex items-center justify-start gap-4 text-xs text-slate-700 dark:text-slate-300 font-medium min-w-max transition-colors duration-500">
+                                        <div class="px-4 py-2 rounded-full border-2 border-slate-400 dark:border-slate-500 bg-slate-50 dark:bg-slate-900 shadow-sm transition-colors duration-500">Başla</div>
+                                        <i class="fa-solid fa-arrow-right text-slate-400 dark:text-slate-500 transition-colors duration-500"></i>
+                                        <div class="px-4 py-2 border-2 border-slate-400 dark:border-slate-500 bg-slate-50 dark:bg-slate-900 shadow-sm transition-colors duration-500">Sisteme Giriş</div>
+                                        <i class="fa-solid fa-arrow-right text-slate-400 dark:text-slate-500 transition-colors duration-500"></i>
+                                        <div class="w-10 h-10 border-2 border-brand-500 dark:border-brand-400 rotate-45 flex items-center justify-center bg-brand-50 dark:bg-brand-900/30 shadow-sm text-brand-700 dark:text-brand-400 transition-colors duration-500"><span class="-rotate-45 font-bold text-sm">?</span></div>
+                                        <div class="flex flex-col gap-2 ml-3">
+                                            <div class="text-[10px] sm:text-xs text-green-600 dark:text-green-400 flex items-center gap-1.5 transition-colors duration-500"><i class="fa-solid fa-check"></i> Doğruysa Devam</div>
+                                            <div class="text-[10px] sm:text-xs text-red-600 dark:text-red-400 flex items-center gap-1.5 transition-colors duration-500"><i class="fa-solid fa-xmark"></i> Yanlışsa Başa Dön</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div><strong>Tasarım:</strong> Kağıt prototip, <span class="term-tooltip" data-tooltip="Veritabanındaki varlıkları ve aralarındaki ilişkileri gösteren yapısal model.">Nesne-İlişki (ER) Modeli</span>, veritabanı tabloları ve <span class="term-tooltip" data-tooltip="Sistemdeki tüm veri öğelerinin tanımlarını barındıran doküman/katalog.">veri sözlüğü</span>.</div>
+                                
+                                <div class="mt-3 bg-white dark:bg-slate-800 p-5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[350px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                    <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                    <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-3 flex items-center gap-2 transition-colors duration-500"><i class="fa-solid fa-database"></i> Bknz: Veritabanı Tablosu</div>
+                                    <table class="w-full text-left text-[11px] sm:text-xs border-collapse">
+                                        <thead>
+                                            <tr class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors duration-500">
+                                                <th class="border border-slate-300 dark:border-slate-600 p-2 font-semibold">ID</th>
+                                                <th class="border border-slate-300 dark:border-slate-600 p-2 font-semibold">KullaniciAdi</th>
+                                                <th class="border border-slate-300 dark:border-slate-600 p-2 font-semibold">Sifre</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="text-slate-600 dark:text-slate-400 transition-colors duration-500">
+                                            <tr>
+                                                <td class="border border-slate-300 dark:border-slate-600 p-2 text-center text-slate-400 dark:text-slate-500 transition-colors duration-500">1</td>
+                                                <td class="border border-slate-300 dark:border-slate-600 p-2 transition-colors duration-500">admin</td>
+                                                <td class="border border-slate-300 dark:border-slate-600 p-2 font-mono transition-colors duration-500">123</td>
+                                            </tr>
+                                            <tr class="bg-slate-50 dark:bg-slate-900/50 transition-colors duration-500">
+                                                <td class="border border-slate-300 dark:border-slate-600 p-2 text-center text-slate-400 dark:text-slate-500 transition-colors duration-500">2</td>
+                                                <td class="border border-slate-300 dark:border-slate-600 p-2 transition-colors duration-500">ogrenci</td>
+                                                <td class="border border-slate-300 dark:border-slate-600 p-2 font-mono transition-colors duration-500">321</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div><strong>Gerçekleştirim/Kodlama:</strong> Kullanılan programlama dili, uygulama mimarisi ve kodlama sürecinin adımları.</div>
+                                
+                                <div class="mt-3 bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[320px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                    <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                    <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-3 transition-colors duration-500"><i class="fa-solid fa-layer-group"></i> Bknz: Mimari ve Dil Seçimi</div>
+                                    <div class="flex items-center gap-5 text-3xl text-slate-400 dark:text-slate-500 justify-center bg-slate-50 dark:bg-slate-900/50 py-4 rounded border border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                        <div class="flex flex-col items-center"><i class="fa-brands fa-html5 text-orange-500"></i><span class="text-[10px] mt-2 text-slate-600 dark:text-slate-400 font-bold transition-colors duration-500">Frontend</span></div>
+                                        <i class="fa-solid fa-link text-base"></i>
+                                        <div class="flex flex-col items-center"><i class="fa-brands fa-php text-indigo-400"></i><span class="text-[10px] mt-2 text-slate-600 dark:text-slate-400 font-bold transition-colors duration-500">Backend</span></div>
+                                        <i class="fa-solid fa-link text-base"></i>
+                                        <div class="flex flex-col items-center"><i class="fa-solid fa-database text-blue-500"></i><span class="text-[10px] mt-2 text-slate-600 dark:text-slate-400 font-bold transition-colors duration-500">MySQL</span></div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div><strong>Bakım/Destek:</strong> Olası güncelleme süreçleri, hata düzeltme (<span class="term-tooltip" data-tooltip="Yazılımdaki sorunları ve hataları bulup giderme süreci.">debug</span>) mekanizmaları ve sistemin sürdürülebilirliği.</div>
+                                
+                                <div class="mt-3 bg-white dark:bg-slate-800 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[320px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                    <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                    <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-3 transition-colors duration-500"><i class="fa-solid fa-screwdriver-wrench"></i> Bknz: Bakım ve Güncelleme Döngüsü</div>
+                                    <div class="flex justify-center items-center gap-4 bg-slate-50 dark:bg-slate-900/50 py-4 rounded border border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                        <div class="text-center"><i class="fa-solid fa-bug text-red-500 text-2xl mb-1"></i><br><span class="text-[10px] font-medium text-slate-600 dark:text-slate-400 transition-colors duration-500">Hata Tespiti</span></div>
+                                        <i class="fa-solid fa-arrow-right-long text-slate-400 dark:text-slate-500 text-sm transition-colors duration-500"></i>
+                                        <div class="text-center"><i class="fa-solid fa-code-merge text-blue-500 text-2xl mb-1"></i><br><span class="text-[10px] font-medium text-slate-600 dark:text-slate-400 transition-colors duration-500">Düzeltme</span></div>
+                                        <i class="fa-solid fa-arrow-right-long text-slate-400 dark:text-slate-500 text-sm transition-colors duration-500"></i>
+                                        <div class="text-center"><i class="fa-solid fa-arrows-rotate text-green-500 text-2xl mb-1"></i><br><span class="text-[10px] font-medium text-slate-600 dark:text-slate-400 transition-colors duration-500">Güncelleme</span></div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="sunum" class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm border border-slate-200 dark:border-slate-700 scroll-mt-24 reveal transition-colors duration-500">
+                    <div class="flex items-center gap-4 border-b border-slate-100 dark:border-slate-700 pb-4 mb-6 transition-colors duration-500">
+                        <div class="bg-orange-100 dark:bg-orange-900/40 p-3 rounded-xl transition-colors duration-500">
+                            <i class="fa-solid fa-file-powerpoint text-orange-500 text-3xl section-icon transition-colors duration-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800 dark:text-white transition-colors duration-500">2. Proje Sunumu (PowerPoint)</h3>
+                            <p class="text-slate-500 dark:text-slate-400 transition-colors duration-500">Sözel anlatıma destek olacak akademik kurallara uygun görsel slaytlar.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-900 dark:text-brand-300 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2 transition-colors duration-500">Hazırlama ve Yazım Kuralları</h4>
+                            <ul class="detailed-list text-slate-600 dark:text-slate-400 text-sm transition-colors duration-500">
+                                
+                                <li class="pb-2">
+                                    <strong>Sunum Süresi:</strong> Her proje için sözel sunum süresi minimum 5 dakika, maksimum 10 dakikadır.
+                                    
+                                    <div class="mt-3 flex items-center gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[300px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="text-brand-500 dark:text-brand-400 text-4xl transition-colors duration-500"><i class="fa-solid fa-stopwatch"></i></div>
+                                        <div>
+                                            <div class="text-xs font-bold text-brand-700 dark:text-brand-400 transition-colors duration-500">Bknz: Zaman Dağılımı (Öneri)</div>
+                                            <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed transition-colors duration-500">
+                                                <span class="font-medium text-slate-800 dark:text-slate-200">0-1. Dk:</span> Tanıtım & Problem <br>
+                                                <span class="font-medium text-slate-800 dark:text-slate-200">2-6. Dk:</span> Analiz & Kodlar <br>
+                                                <span class="font-medium text-slate-800 dark:text-slate-200">7-8. Dk:</span> Sonuç & Demo
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                
+                                <li class="pb-2">
+                                    <strong>Dosya Formatı:</strong> Sadece .ppt veya .pptx formatında olmalıdır.
+                                    
+                                    <div class="mt-3 flex gap-6 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[250px] justify-center zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="flex flex-col items-center justify-center">
+                                            <i class="fa-solid fa-file-powerpoint text-orange-500 text-3xl mb-2"></i>
+                                            <span class="text-[10px] font-bold text-slate-700 dark:text-slate-300 transition-colors duration-500">sunum.pptx</span>
+                                        </div>
+                                        <div class="flex flex-col items-center justify-center opacity-40">
+                                            <i class="fa-solid fa-file-pdf text-red-500 text-3xl mb-2"></i>
+                                            <span class="text-[10px] font-bold text-slate-700 dark:text-slate-300 line-through transition-colors duration-500">sunum.pdf</span>
+                                        </div>
+                                    </div>
+                                </li>
+                                
+                                <li>
+                                    <strong>Metin Kullanımı ve Görsellik:</strong> Metinler en az <strong>20 punto</strong> büyüklüğünde olmalıdır. Uzun metinlerden uzak durulmalı, anlatım tablolar ve görsellerle desteklenmelidir.
+                                    
+                                    <div class="mt-4 flex flex-wrap gap-4 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm w-fit zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="bg-white dark:bg-slate-800 p-2 rounded border border-red-200 dark:border-red-800/40 shadow-sm w-[150px] transition-colors duration-500">
+                                            <div class="text-[10px] font-bold text-red-600 dark:text-red-400 mb-1 flex items-center gap-1 transition-colors duration-500"><i class="fa-solid fa-xmark"></i> Yanlış (Çok Yazı)</div>
+                                            <div class="h-20 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-1.5 transition-colors duration-500">
+                                                <div class="h-1 w-full bg-slate-300 dark:bg-slate-600 mb-1 transition-colors duration-500"></div>
+                                                <div class="text-[7px] text-slate-400 dark:text-slate-500 leading-tight transition-colors duration-500">Bu slaytta çok fazla metin var ve punto çok küçük olduğu için arka sıradan okunması imkansızdır. Görsel kullanılmamıştır.</div>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white dark:bg-slate-800 p-2 rounded border border-green-200 dark:border-green-800/40 shadow-sm w-[150px] transition-colors duration-500">
+                                            <div class="text-[10px] font-bold text-green-600 dark:text-green-400 mb-1 flex items-center gap-1 transition-colors duration-500"><i class="fa-solid fa-check"></i> Doğru (Görsel + 20pt)</div>
+                                            <div class="h-20 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-2 flex gap-2 items-center transition-colors duration-500">
+                                                <div class="w-1/2 flex flex-col gap-1.5">
+                                                    <div class="h-1.5 w-full bg-slate-600 dark:bg-slate-400 transition-colors duration-500"></div>
+                                                    <div class="h-1.5 w-3/4 bg-slate-600 dark:bg-slate-400 transition-colors duration-500"></div>
+                                                    <div class="h-1.5 w-5/6 bg-slate-600 dark:bg-slate-400 transition-colors duration-500"></div>
+                                                </div>
+                                                <div class="w-1/2 h-full bg-brand-100 dark:bg-brand-900/50 rounded flex items-center justify-center transition-colors duration-500"><i class="fa-solid fa-chart-line text-brand-500 dark:text-brand-400 text-lg transition-colors duration-500"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                
+                                <li class="mt-4">
+                                    <strong>Kaynakça Kullanımı:</strong> Sunumun sonunda, projede yararlanılan akademik kaynakların bulunduğu bir slayt kesinlikle yer almalıdır.
+                                    
+                                    <div class="mt-3 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-[280px] zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                        <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                        <div class="text-xs font-bold text-brand-700 dark:text-brand-400 mb-3 transition-colors duration-500"><i class="fa-solid fa-book-bookmark"></i> Bknz: Kaynakça Slaytı Örneği</div>
+                                        <div class="border border-slate-300 dark:border-slate-600 pb-3 bg-slate-50 dark:bg-slate-800 p-3 rounded-sm shadow-inner transition-colors duration-500">
+                                            <div class="font-bold text-[10px] text-slate-800 dark:text-slate-200 border-b border-slate-300 dark:border-slate-600 mb-2 pb-1 transition-colors duration-500">KAYNAKLAR</div>
+                                            <ul class="text-[9px] text-slate-600 dark:text-slate-400 list-disc pl-4 mt-2 space-y-1.5 transition-colors duration-500">
+                                                <li>Yılmaz, A. (2025). Sistem Analizi Temelleri.</li>
+                                                <li>Çoşkun, K. (2026). Ders Sunum Notları.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-900 dark:text-brand-300 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2 transition-colors duration-500">Zorunlu Sunum Planı</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 transition-colors duration-500">Aşağıdaki 10 maddeyi içeren bir slayt akışı kurgulanmalıdır:</p>
+                            
+                            <div class="bg-slate-800 dark:bg-slate-900 p-5 rounded-lg shadow-sm w-full mb-4 border border-transparent dark:border-slate-700 zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                <div class="zoom-icon-wrapper absolute top-2 right-2 bg-slate-700 text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                <div class="text-xs font-bold text-brand-400 mb-4 flex items-center gap-2"><i class="fa-solid fa-layer-group"></i> Bknz: Örnek Slayt Dizilimi (10 Madde)</div>
+                                <div class="grid grid-cols-5 gap-3">
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-brand-500 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>1</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Kapak</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-slate-300 dark:border-slate-600 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>2</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Tanım</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-slate-300 dark:border-slate-600 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>3</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Planlama</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-slate-300 dark:border-slate-600 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>4</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Analiz</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-slate-300 dark:border-slate-600 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>5</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Tasarım</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-slate-300 dark:border-slate-600 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>6</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Kodlama</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-slate-300 dark:border-slate-600 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>7</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Bakım</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-slate-300 dark:border-slate-600 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>8</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Sonuç</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-slate-300 dark:border-slate-600 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>9</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Kaynakça</span></div>
+                                    <div class="bg-white dark:bg-slate-800 rounded-[3px] aspect-video flex flex-col items-center justify-center text-[10px] font-bold text-center p-1 border-b-2 border-green-500 shadow-sm text-slate-800 dark:text-white transition-colors duration-500"><span>10</span><span class="text-[8px] font-normal text-slate-500 dark:text-slate-400 mt-0.5">Kapanış</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="kod" class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm border border-slate-200 dark:border-slate-700 scroll-mt-24 reveal transition-colors duration-500">
+                    <div class="flex items-center gap-4 border-b border-slate-100 dark:border-slate-700 pb-4 mb-6 transition-colors duration-500">
+                        <div class="bg-slate-100 dark:bg-slate-900/50 p-3 rounded-xl transition-colors duration-500">
+                            <i class="fa-solid fa-file-code text-slate-700 dark:text-slate-300 text-3xl section-icon transition-colors duration-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800 dark:text-white transition-colors duration-500">3. Proje Kaynak Kodları ve Çalışan Uygulama (Zip/Rar)</h3>
+                            <p class="text-slate-500 dark:text-slate-400 transition-colors duration-500">Öğrencinin kendi becerisiyle oluşturduğu yazılım dosyaları.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 dark:bg-slate-900/40 p-4 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                            <h4 class="font-bold text-slate-800 dark:text-white mb-2 transition-colors duration-500">1. Kodların Rapor İçine Yerleştirilmesi</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 transition-colors duration-500">Rapor dosyasında (Word/PDF) sunulan kodlar, sayfa tasarrufu sağlamak amacıyla doğrudan metin olarak değil, <strong>tablo hücreleri içine</strong> yerleştirilecektir. Her bir kod bloğu ayrı bir tablo satırında sunulmalı, kod hücresinin içeriği tablo kenarlarına yapışık olacak şekilde, okunabilirliği bozmadan ayarlanmalıdır.</p>
+                            
+                            <div class="mt-4 bg-white dark:bg-slate-800 p-5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm max-w-md zoomable-snippet relative group cursor-pointer hover:ring-2 hover:ring-brand-500/50 transition-all duration-300" onclick="openZoomModal(this)">
+                                <div class="zoom-icon-wrapper absolute top-2 right-2 bg-brand-100 dark:bg-slate-700 text-brand-600 dark:text-brand-400 w-7 h-7 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm z-20 pointer-events-none"><i class="fa-solid fa-magnifying-glass-plus text-xs"></i></div>
+
+                                <div class="text-sm font-bold text-brand-700 dark:text-brand-400 mb-3 flex items-center gap-2 transition-colors duration-500"><i class="fa-solid fa-table"></i> Bknz: Word Tablosu İçinde Kod Örneği</div>
+                                <table class="w-full text-left text-xs sm:text-sm border-collapse border border-slate-300 dark:border-slate-600 transition-colors duration-500">
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-slate-300 dark:border-slate-600 p-4 bg-slate-50 dark:bg-slate-900/60 font-mono text-blue-600 dark:text-blue-400 transition-colors duration-500 leading-relaxed">
+                                                public void <span class="text-yellow-600 dark:text-yellow-500">sistemeGiris</span>() { <br>
+                                                &nbsp;&nbsp;<span class="text-slate-400 dark:text-slate-500 italic">// Kullanıcı doğrulama işlemi başlatılır</span><br>
+                                                &nbsp;&nbsp;bool isAuth = true;<br>
+                                                }
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 dark:bg-slate-900/40 p-4 rounded-lg border border-slate-200 dark:border-slate-700 relative group transition-colors duration-500">
+                            <h4 class="font-bold text-slate-800 dark:text-white mb-2 transition-colors duration-500">2. Kod Dosyalarında Bilgi Satırı Zorunluluğu</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mb-3 transition-colors duration-500">Hazırlanan uygulamanın derlenebilir <strong>her bir kaynak kod dosyasının</strong> en üst satırında, projeyi geliştiren kişiyi belirten yorum (comment) satırları bulunmak zorundadır. Bu uygulama projenin sahibini belgelemek ve akademik doğruluk açısından şarttır. Format şu şekilde olmalıdır:</p>
+                            
+                            <button class="copy-btn absolute bottom-4 right-6 bg-slate-700 dark:bg-slate-600 border border-slate-600 dark:border-slate-500 text-slate-300 hover:text-white rounded p-2 opacity-0 group-hover:opacity-100 transition-opacity text-xs" onclick="copyCode(this, 'code-comment')" title="Kopyala">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <code id="code-comment" class="block bg-slate-800 dark:bg-slate-950 text-green-400 p-4 rounded-md text-xs font-mono mt-2 overflow-x-auto whitespace-pre transition-colors duration-500">/* Veya // 
+**
+Adı Soyadı: Ali Veli Yılmaz
+Öğrenci Numarası: 123456789
+**
+*/</code>
+                        </div>
+
+                        <div class="bg-slate-50 dark:bg-slate-900/40 p-4 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                            <h4 class="font-bold text-slate-800 dark:text-white mb-2 transition-colors duration-500">3. BENIOKU.txt (Kullanıcı Bilgileri ve Rehber)</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 transition-colors duration-500">Uygulamanız veritabanı bağlantısı, yönetici paneli, kullanıcı adı ve şifre gibi giriş (kimlik doğrulama) işlemleri gerektiriyorsa, bu giriş verileri <strong>BENIOKU.txt</strong> adlı bir metin dosyasında belirtilmelidir. Dosya, projenin kök dizininde yer almalı ve uygulamayı derleyip çalıştırmak için bilinmesi gereken tüm yönergeleri içermelidir.</p>
+                            
+                            <div class="mt-4 bg-slate-800 dark:bg-slate-950 p-5 rounded-lg shadow-sm max-w-[400px] relative group transition-colors duration-500">
+                                <button class="copy-btn absolute top-4 right-4 bg-slate-700 dark:bg-slate-600 border border-slate-600 dark:border-slate-500 text-slate-300 hover:text-white rounded p-2 opacity-0 group-hover:opacity-100 transition-opacity text-xs" onclick="copyCode(this, 'code-benioku')" title="Kopyala">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <div class="text-xs font-bold text-green-400 mb-4 flex items-center gap-2 transition-colors duration-500"><i class="fa-regular fa-file-lines text-base"></i> Bknz: Örnek BENIOKU.txt İçeriği</div>
+                                <code id="code-benioku" class="block text-slate-300 font-mono text-xs leading-relaxed whitespace-pre-wrap transition-colors duration-500"># UYGULAMA GİRİŞ BİLGİLERİ
+Yönetici Paneli Linki: localhost:8080/admin
+Kullanıcı Adı: admin
+Şifre: 123456
+
+# KURULUM NOTLARI
+Veritabanı scripti "db.sql" içindedir. Lütfen projeyi çalıştırmadan önce DB bağlantısını yapılandırın.</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="sss" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 reveal">
+                <div class="bg-brand-100 dark:bg-brand-900/50 p-3 rounded-lg transition-colors duration-500"><i class="fa-solid fa-comments text-brand-700 dark:text-brand-400 text-xl section-icon"></i></div>
+                <h2 class="text-3xl font-bold text-slate-800 dark:text-white transition-colors duration-500">Sıkça Sorulan Sorular (S.S.S.)</h2>
+            </div>
+
+            <div class="space-y-4">
+                
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Projeyi geliştireceğimiz ortamın veya kullanacağımız kodlama dillerinin bir kısıtlaması var mı?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Hayır, kullanılacak programlama dili veya geliştirme ortamı konusunda herhangi bir kısıtlama bulunmamaktadır. Tek şart, geliştirdiğiniz projenin yönergede belirtilen Sistem Analizi ve Tasarımı kriterlerine (planlama, analiz, tasarım, veritabanı vb.) eksiksiz olarak uymasıdır.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Excel tablosunda bildirdiğim proje fikrini daha sonradan değiştirebilir miyim?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Evet, proje fikrinizi sonradan değiştirebilirsiniz. Bunun için önceden paylaşılmış olan Excel dosyası üzerinden gerekli bilgi güncellemesini yapmanız yeterli olacaktır.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Ekip arkadaşımla anlaşamadık, projeyi bireysel (tek kişi) yapmaya dönebilir miyim?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Evet, bireysel projeye dönebilirsiniz. Bu durumu resmileştirmek adına, paylaşılan Excel dosyasındaki ekip arkadaşı ve proje bilgilerinizi güncelleyerek yolunuza tek başınıza devam edebilirsiniz.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Herkesin önünde sunum yapmak istemiyorum/sosyal anksiyetem var. Sunum yapmasam olur mu?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Sunum yapmamayı tercih edebilirsiniz; ancak bu durumda değerlendirme tablosunda yer alan "Projenin Sunumunun Yapılması (10 Puan)" kısmından puan alamazsınız ve genel notunuz eksik hesaplanır. Sunumun zorunlu tutulmasının temel amacı, mesleki hayatınızda karşılaşacağınız topluluk önünde konuşma durumlarına sizi şimdiden hazırlamak ve sahne heyecanınızı yenmenize katkı sağlamaktır.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Teslim tarihini kaçırırsam projeyi sonradan verebilir miyim?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Öğrenci teslim tarihini kaçırırsa, her final sınavından sonra olduğu gibi bütünleme döneminde dosyasını teslim edebilir. Ancak, projenin sunumu zamanında (final döneminde) yapılmadığı için değerlendirme tam puan üzerinden gerçekleştirilmeyecektir.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Şahsi e-postamla açılmış GitHub hesabımı kullanabilir miyim?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Hayır, yalnızca <strong>öğrenci e-postası</strong> ile açılmış <span class="term-tooltip" data-tooltip="Yazılım projeleri için kullanılan versiyon kontrol ve kod barındırma platformu.">GitHub</span> hesapları değerlendirmeye alınacaktır. Bu proje teslimi resmi bir belge niteliği taşıdığı için kurumsal öğrenci mailinin kullanımı zorunludur.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Herhangi bir proje yapmayı düşünüyorum, çok mu kolay olur veya kaç puan alırım?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Ne kadar puan alacağınız, yönergede belirtilen kriterleri ne ölçüde sağladığınızla doğrudan orantılıdır. Hiçbir emek basit veya değersiz değildir. Projeniz istenen teknik kriterleri karşılıyorsa ve diğer zorunlu belgeleri (sunum, Word raporu vb.) eksiksiz bir şekilde hazırlayıp sunarsanız tam puan alabilirsiniz.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Projeyi ekip olarak yapıyoruz, raporları nasıl teslim edeceğiz?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Projeyi birlikte hazırlayan ekip üyelerinin rapor içerikleri <strong>birebir aynı olmalıdır</strong>. Ancak proje teslimi her öğrencinin kendi sorumluluğundadır. Aynı ekipte yer alan öğrencilerden, sadece teslim işlemini gerçekleştiren öğrenci değerlendirmeye alınacak ve notlandırılacaktır. Ödevini teslim etmeyen ekip üyeleri değerlendirilmez.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm hover:border-brand-300 dark:hover:border-brand-600 transition-colors duration-500 reveal delay-100">
+                    <button class="w-full text-left px-6 py-4 font-semibold text-slate-800 dark:text-slate-100 flex justify-between items-center focus:outline-none transition-colors duration-500" onclick="toggleAccordion(this)" aria-expanded="false">
+                        <span>Kodlarımın başka bir proje ile benzer veya aynı olması durumunda ne olur?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-icon"></i>
+                    </button>
+                    <div class="accordion-content-wrapper">
+                        <div class="accordion-content">
+                            <div class="px-6 py-4 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 transition-colors duration-500">
+                                Uygulama kodları birbirinin aynısı olduğu tespit edilen farklı projeler, ceza puanı alır ve 90 puan üzerinden (10 puan eksik) değerlendirilir. Projelerde özgünlük esastır.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="iletisim" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8 reveal">
+                <div class="bg-brand-100 dark:bg-brand-900/50 p-3 rounded-lg transition-colors duration-500"><i class="fa-solid fa-envelope-open-text text-brand-700 dark:text-brand-400 text-xl section-icon"></i></div>
+                <h2 class="text-3xl font-bold text-slate-800 dark:text-white transition-colors duration-500">İletişim</h2>
+            </div>
+            
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm border border-slate-200 dark:border-slate-700 text-center max-w-3xl mx-auto reveal delay-100 transition-colors duration-500">
+                
+                <div class="mb-6 relative inline-block hover:scale-105 transition-transform">
+                    <img src="https://uludag.edu.tr/dosyalar/karacabey/Fotograf/AkademikPersonel/koraycoskun.jpg" 
+                         onerror="this.src='https://ui-avatars.com/api/?name=Koray+Coskun&background=0ea5e9&color=fff&size=256'" 
+                         alt="Öğr. Gör. Koray Çoşkun" 
+                         class="w-28 h-28 rounded-full object-cover object-top border-4 border-white dark:border-slate-700 shadow-lg mx-auto bg-white transition-colors duration-500">
+                    <div class="absolute bottom-1 right-1 bg-green-500 w-5 h-5 rounded-full border-2 border-white dark:border-slate-700" title="Aktif/Ulaşılabilir"></div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-1 transition-colors duration-500">Öğr. Gör. Koray ÇOŞKUN</h3>
+                <p class="text-brand-600 dark:text-brand-400 font-medium mb-6 transition-colors duration-500">Proje Danışmanı & Ders Sorumlusu</p>
+
+                <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed transition-colors duration-500">
+                    Yönergeyi okumanıza ve sıkça sorulan soruları incelemenize rağmen, proje süreciyle ilgili aklınıza takılan veya netleştirmek istediğiniz farklı detaylar varsa benimle doğrudan iletişime geçebilirsiniz.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8">
+                    <a href="mailto:koraycoskun@uludag.edu.tr" class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 px-6 py-4 rounded-xl border border-slate-100 dark:border-slate-700 hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md transition-all duration-300 w-full sm:w-auto group">
+                        <i class="fa-solid fa-at text-brand-600 dark:text-brand-400 text-xl group-hover:scale-110 transition-transform"></i>
+                        <div class="text-left">
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider transition-colors duration-500">E-Posta</div>
+                            <div class="text-brand-700 dark:text-brand-300 font-medium transition-colors duration-500">koraycoskun@uludag.edu.tr</div>
+                        </div>
+                    </a>
+                    
+                    <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-900/50 px-6 py-4 rounded-xl border border-slate-100 dark:border-slate-700 w-full sm:w-auto cursor-default transition-colors duration-500">
+                        <i class="fa-solid fa-door-open text-brand-600 dark:text-brand-400 text-xl transition-colors duration-500"></i>
+                        <div class="text-left">
+                            <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider transition-colors duration-500">Şahsi Oda</div>
+                            <div class="text-slate-700 dark:text-slate-300 font-medium transition-colors duration-500">3. Kat, Orta Koridor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 dark:bg-black text-slate-400 py-8 border-t border-slate-800 dark:border-slate-900 mt-12 transition-colors duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+            <i class="fa-solid fa-graduation-cap text-3xl text-brand-500 dark:text-brand-600 mb-4 transition-colors duration-500"></i>
+            <p class="mb-2 text-slate-200 font-medium">Bursa Uludağ Üniversitesi - Karacabey Meslek Yüksekokulu</p>
+            <p class="text-sm text-slate-400">Bilgisayar Teknolojileri Bölümü • Sistem Analizi ve Tasarımı Dersi • Öğr. Gör. Koray ÇOŞKUN</p>
+            <p class="mt-6 text-xs text-slate-500 dark:text-slate-600">Bu sayfa bilgilendirme amaçlıdır. Resmi detaylar ve değişiklikler için UKEY sistemini takip ediniz.</p>
+        </div>
+    </footer>
+
+    <div id="zoom-modal" class="fixed inset-0 z-[100] bg-slate-900/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500 flex items-center justify-center p-4">
+        <button onclick="closeZoomModal()" class="absolute top-6 right-6 text-white/70 hover:text-white text-4xl transition-colors z-50"><i class="fa-solid fa-xmark"></i></button>
+        <div id="zoom-modal-content" class="transform scale-50 opacity-0 transition-all duration-500 ease-out flex justify-center items-center w-full max-w-5xl">
+        </div>
+    </div>
+
+    <button id="back-to-top" onclick="window.scrollTo(0,0)" title="Yukarı Çık">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
